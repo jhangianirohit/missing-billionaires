@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P-CAPE Study Notes & Quiz</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Georgia', serif;
+            background: #fafaf7;
+            color: #2c2c2c;
+            line-height: 1.7;
+        }
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+        h1 {
+            font-size: 2em;
+            margin-bottom: 8px;
+            color: #1a1a1a;
+            letter-spacing: -0.5px;
+        }
+        .subtitle {
+            font-size: 1.05em;
+            color: #777;
+            margin-bottom: 48px;
+            font-style: italic;
+        }
+        h2 {
+            font-size: 1.4em;
+            margin-top: 48px;
+            margin-bottom: 16px;
+            color: #1a1a1a;
+            border-bottom: 2px solid #e0ddd5;
+            padding-bottom: 8px;
+        }
+        h3 {
+            font-size: 1.15em;
+            margin-top: 32px;
+            margin-bottom: 12px;
+            color: #333;
+        }
+        p { margin-bottom: 16px; }
+        .concept-box {
+            background: #fff;
+            border: 1px solid #e0ddd5;
+            border-left: 4px solid #4a7c59;
+            border-radius: 4px;
+            padding: 20px 24px;
+            margin: 20px 0;
+        }
+        .concept-box.warning {
+            border-left-color: #c9553a;
+        }
+        .concept-box.insight {
+            border-left-color: #3a6bc9;
+        }
+        .formula {
+            background: #2c2c2c;
+            color: #e8e6df;
+            font-family: 'Menlo', 'Consolas', monospace;
+            padding: 16px 20px;
+            border-radius: 6px;
+            margin: 16px 0;
+            font-size: 0.92em;
+            line-height: 1.8;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 0.95em;
+        }
+        th {
+            background: #f0eeea;
+            text-align: left;
+            padding: 10px 14px;
+            font-weight: 600;
+            border-bottom: 2px solid #d0cdc5;
+        }
+        td {
+            padding: 8px 14px;
+            border-bottom: 1px solid #e8e6e0;
+        }
+        tr:hover { background: #f8f7f4; }
+        .number-positive { color: #4a7c59; font-weight: 600; }
+        .number-negative { color: #c9553a; font-weight: 600; }
+
+        /* Quiz styles */
+        .quiz-section {
+            margin-top: 60px;
+            border-top: 3px solid #2c2c2c;
+            padding-top: 40px;
+        }
+        .question {
+            background: #fff;
+            border: 1px solid #e0ddd5;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+            counter-increment: question;
+        }
+        .question-header {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+        .q-number {
+            background: #2c2c2c;
+            color: #fff;
+            font-size: 0.8em;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-family: 'Menlo', monospace;
+        }
+        .q-difficulty {
+            font-size: 0.75em;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .q-difficulty.warm-up { background: #e8f5e9; color: #2e7d32; }
+        .q-difficulty.core { background: #e3f2fd; color: #1565c0; }
+        .q-difficulty.advanced { background: #fce4ec; color: #c62828; }
+        .q-difficulty.synthesis { background: #f3e5f5; color: #6a1b9a; }
+        .question p.q-text {
+            font-size: 1.05em;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        .hint {
+            font-size: 0.88em;
+            color: #888;
+            font-style: italic;
+        }
+        .answer-toggle {
+            background: #f0eeea;
+            border: 1px solid #d0cdc5;
+            border-radius: 4px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9em;
+            margin-top: 12px;
+            transition: background 0.15s;
+        }
+        .answer-toggle:hover { background: #e5e3dc; }
+        .answer-content {
+            display: none;
+            margin-top: 16px;
+            padding: 16px 20px;
+            background: #f9f8f5;
+            border-radius: 4px;
+            border-left: 3px solid #4a7c59;
+            font-size: 0.95em;
+            line-height: 1.7;
+        }
+        .answer-content.visible { display: block; }
+        .answer-content p { margin-bottom: 10px; }
+        .answer-content p:last-child { margin-bottom: 0; }
+
+        .chain {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 16px 0;
+            font-family: 'Menlo', monospace;
+            font-size: 0.88em;
+        }
+        .chain-step {
+            background: #fff;
+            border: 1px solid #d0cdc5;
+            padding: 6px 12px;
+            border-radius: 4px;
+        }
+        .chain-arrow { color: #999; font-weight: bold; }
+
+        .toc {
+            background: #fff;
+            border: 1px solid #e0ddd5;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 32px;
+        }
+        .toc ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        .toc li {
+            padding: 4px 0;
+        }
+        .toc a {
+            color: #3a6bc9;
+            text-decoration: none;
+        }
+        .toc a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <h1>From CAPE to P-CAPE</h1>
+    <p class="subtitle">Study notes from the Missing Billionaires framework &mdash; Elm Wealth's approach to estimating equity risk premiums</p>
+
+    <div class="toc">
+        <strong>Contents</strong>
+        <ul>
+            <li><a href="#perpetuity">1. The Perpetuity Concept</a></li>
+            <li><a href="#cape">2. Why CAPE Uses 10-Year Averaging</a></li>
+            <li><a href="#regression">3. Empirical Test: How Good Is CAPE?</a></li>
+            <li><a href="#retained">4. Retained Earnings and Buybacks</a></li>
+            <li><a href="#pcape">5. P-CAPE: The Fix</a></li>
+            <li><a href="#structural">6. The Structural Growth Challenge</a></li>
+            <li><a href="#chain">7. The Full Chain: P-CAEY to Merton Share</a></li>
+            <li><a href="#quiz">8. Quiz (15 Questions)</a></li>
+        </ul>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="perpetuity">1. The Perpetuity Concept</h2>
+
+    <p>The deepest idea behind CAPE: <strong>earnings are what remains after maintaining the business.</strong> When accountants compute earnings, they've already deducted depreciation &mdash; the cost of replacing worn-out assets.</p>
+
+    <div class="concept-box">
+        <strong>Core insight:</strong> A company that earns $E per share and pays 100% of it out can sustain $E in earnings <em>forever</em>. It's not starving itself &mdash; depreciation (already deducted) covers maintenance. So shareholders receive $E per year in perpetuity, and their real return = E/P, the earnings yield.
+    </div>
+
+    <p>This is why earnings yield is the natural estimate of real returns. It's not a statistical pattern &mdash; it's an <strong>accounting identity</strong> for a 100%-payout firm. You don't need to predict GDP, future earnings growth, or anything else.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="cape">2. Why CAPE Uses 10-Year Averaging</h2>
+
+    <p>Single-year earnings are noisy. A bank might earn $15/share in a boom and $2 in a crisis. Neither represents sustainable earning power. By averaging over ~10 years (roughly one business cycle), CAPE smooths this cyclicality. Inflation-adjusting ensures we compare real dollars.</p>
+
+    <h3>What CAPE is really doing</h3>
+    <p>CAPE answers: <em>"What price am I paying per dollar of normalized earning power?"</em> The claim is that the price you pay relative to normalized earnings determines your return. When CAPE is high, you're overpaying, and subsequent returns tend to be lower.</p>
+
+    <h3>The "centered 5 years back" insight</h3>
+    <p>A 10-year trailing average of, say, 2016&ndash;2025 has its midpoint around 2020.5. It's anchored about 5 years behind the present. If earnings have been growing at g% per year, the average reflects earning power from ~5 years ago, not today.</p>
+
+    <div class="formula">
+Gap vs current earnings  ≈ (1 + g)^5 - 1
+Gap vs next-10yr avg     ≈ (1 + g)^10 - 1   (because next-10yr avg is centered ~5 years AHEAD)</div>
+
+    <!-- ============================================================ -->
+    <h2 id="regression">3. Empirical Test: How Good Is CAPE?</h2>
+
+    <p>Using Shiller's S&P 500 dataset (1871&ndash;2023), we tested whether 10-year trailing average real earnings (CAE) predicts future earnings. Two key metrics:</p>
+    <ul style="margin: 12px 0 12px 24px;">
+        <li><strong>R&sup2;</strong> &mdash; how tightly do the points cluster around a line? (1.0 = perfect linear relationship)</li>
+        <li><strong>Slope</strong> &mdash; is that line the 45&deg; line? (1.0 = unbiased; &gt;1.0 = systematically underestimates)</li>
+    </ul>
+
+    <div class="concept-box insight">
+        <strong>Key distinction:</strong> High R&sup2; and slope = 1.0 are <em>different</em> things. A thermometer that always reads 3&deg; too low has high R&sup2; (perfect correlation with actual temperature) but biased readings (slope &ne; 1). CAPE is like this thermometer.
+    </div>
+
+    <table>
+        <tr><th>Test</th><th>R&sup2;</th><th>Slope</th><th>Median Bias</th></tr>
+        <tr><td>CAE &rarr; Next year earnings</td><td>0.88</td><td class="number-negative">1.27</td><td class="number-negative">-11.5%</td></tr>
+        <tr><td>CAE &rarr; Next 10yr avg earnings</td><td>0.92</td><td class="number-negative">1.42</td><td class="number-negative">-16.6%</td></tr>
+    </table>
+
+    <p><strong>R&sup2; is high</strong> &mdash; strong linear signal. But <strong>slope &gt; 1</strong> &mdash; CAE systematically underestimates. For every $1 of CAE, next-year earnings are actually $1.27. The bias worsens for longer horizons (1.42 for next-10yr) because the forward average is centered further ahead.</p>
+
+    <h3>Does the trailing window matter?</h3>
+    <table>
+        <tr><th>Window</th><th>R&sup2; (1yr)</th><th>Slope (1yr)</th><th>R&sup2; (Nyr)</th><th>Slope (Nyr)</th></tr>
+        <tr><td>5yr</td><td>0.86</td><td>1.12</td><td>0.92</td><td>1.20</td></tr>
+        <tr><td>7yr</td><td>0.88</td><td>1.19</td><td>0.94</td><td>1.32</td></tr>
+        <tr><td>10yr</td><td>0.88</td><td>1.27</td><td>0.92</td><td>1.42</td></tr>
+        <tr><td>15yr</td><td>0.87</td><td>1.40</td><td>0.87</td><td>1.52</td></tr>
+        <tr><td>20yr</td><td>0.86</td><td>1.51</td><td>0.82</td><td>1.60</td></tr>
+    </table>
+    <p>Shorter windows: less bias (slope closer to 1.0) but noisier. Longer windows: more bias (reaching further back). 10 years is a compromise &mdash; good R&sup2;, moderate bias.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="retained">4. Retained Earnings and Buybacks</h2>
+
+    <h3>How retained earnings grow EPS</h3>
+    <p>A company that retains earnings can deploy them in three ways, all of which increase <em>per-share</em> earnings:</p>
+
+    <table>
+        <tr><th>Channel</th><th>Total earnings</th><th>Share count</th><th>EPS effect</th></tr>
+        <tr><td>Reinvest in business</td><td>Grows</td><td>Unchanged</td><td>Grows (bigger numerator)</td></tr>
+        <tr><td>Acquisitions</td><td>Grows</td><td>Unchanged</td><td>Grows (bigger numerator)</td></tr>
+        <tr><td>Share buybacks</td><td>Unchanged</td><td>Shrinks</td><td>Grows (smaller denominator)</td></tr>
+    </table>
+
+    <p>In all three cases, <strong>EPS growth &asymp; retention rate &times; earnings yield.</strong></p>
+
+    <h3>Buybacks: returning cash, not growing the business</h3>
+
+    <div class="concept-box">
+        <strong>Buybacks are economically equivalent to dividends.</strong> The company doesn't create new earning power. It returns cash to selling shareholders while concentrating ownership for remaining shareholders. The "EPS growth" from buybacks is purely mechanical: same total earnings &divide; fewer shares.
+    </div>
+
+    <p>Key comparison (starting with 1000 shares, $100 price, $10 EPS):</p>
+    <table>
+        <tr><th></th><th>After Dividend ($10/share)</th><th>After Buyback ($10,000 total)</th></tr>
+        <tr><td>Cash to shareholders</td><td>$10,000 to all</td><td>$10,000 to sellers</td></tr>
+        <tr><td>Shares remaining</td><td>1,000</td><td>~909</td></tr>
+        <tr><td>Next year EPS</td><td>$10.00</td><td>$11.00</td></tr>
+        <tr><td>Next year earnings yield</td><td>10%</td><td>10% (same!)</td></tr>
+        <tr><td>Your total return</td><td>10% (as cash)</td><td>10% (as appreciation)</td></tr>
+    </table>
+
+    <p><strong>Same economics, different EPS path.</strong> CAPE, which averages historical EPS, gets misled by the buyback-driven EPS growth. It's averaging a rising series and arriving at something below the current level.</p>
+
+    <h3>Payout ratios over time</h3>
+    <table>
+        <tr><th>Era</th><th>Avg Payout Ratio</th><th>Retention</th><th>CAPE Median Bias</th></tr>
+        <tr><td>Pre-Depression</td><td>69%</td><td>31%</td><td class="number-negative">-10%</td></tr>
+        <tr><td>Post-War (1950-79)</td><td>52%</td><td>48%</td><td class="number-negative">-15%</td></tr>
+        <tr><td>Modern (2010-23)</td><td>40%</td><td>60%</td><td class="number-negative">-25%</td></tr>
+    </table>
+    <p>Lower payout &rarr; more retention &rarr; faster EPS growth &rarr; CAE falls further behind &rarr; bigger underestimation.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="pcape">5. P-CAPE: The Fix</h2>
+
+    <p>Elm Wealth's adjustment: for each of the past 10 years, <strong>grow the retained portion of earnings forward</strong> at that year's earnings yield rate.</p>
+
+    <div class="formula">
+For earnings from k years ago:
+
+  Adjusted_E = payout(t-k) &times; E(t-k)  +  (1 - payout(t-k)) &times; E(t-k) &times; (1 + CAEY(t-k))^k
+               \_____________/                  \________________________________________________/
+               paid out (stays as-is)            retained (grown forward at earnings yield)
+
+P-CAE  = average of 10 adjusted values
+P-CAPE = Price / P-CAE
+P-CAEY = 1 / P-CAPE  (Elm's estimate of real equity return)</div>
+
+    <p>Note: the CAEY used for compounding is <em>from the time of each historical year's earnings</em>, not the current CAEY. This avoids circularity.</p>
+
+    <h3>Regression results: CAPE vs P-CAPE</h3>
+    <table>
+        <tr><th></th><th colspan="2">Predicting Next Year</th><th colspan="2">Predicting Next 10yr Avg</th></tr>
+        <tr><th></th><th>CAPE</th><th>P-CAPE</th><th>CAPE</th><th>P-CAPE</th></tr>
+        <tr><td>R&sup2;</td><td>0.880</td><td>0.834</td><td>0.919</td><td>0.832</td></tr>
+        <tr><td>Slope</td><td class="number-negative">1.270</td><td class="number-positive">1.105</td><td class="number-negative">1.415</td><td class="number-positive">1.149</td></tr>
+        <tr><td>Median bias</td><td class="number-negative">-11.5%</td><td class="number-positive">+1.0%</td><td class="number-negative">-16.6%</td><td class="number-positive">-5.2%</td></tr>
+    </table>
+
+    <div class="concept-box">
+        <strong>P-CAPE substantially reduces the bias.</strong> The slope moves from 1.27 to 1.10 (next year) and from 1.42 to 1.15 (next 10yr). Median bias for next-year prediction goes from -11.5% to essentially zero (+1.0%). The tradeoff: R&sup2; drops slightly (more noise from using historical payout ratios and CAEY values), but the bias reduction is worth it.
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="structural">6. The Structural Growth Challenge</h2>
+
+    <p>A natural objection: <em>"Isn't the underestimation just from a structurally growing economy? Technology and productivity improve, so past earnings always underestimate the future."</em></p>
+
+    <h3>The test</h3>
+    <p>If structural growth dominates, earnings growth should be similar regardless of payout ratios. If retained earnings dominate, growth should be higher when companies retain more.</p>
+
+    <table>
+        <tr><th>Payout Quintile</th><th>Avg Retention</th><th>Median 10yr Real Growth</th></tr>
+        <tr><td>Q1 (lowest payout)</td><td>55%</td><td>2.9%</td></tr>
+        <tr><td>Q2</td><td>47%</td><td>2.2%</td></tr>
+        <tr><td>Q3</td><td>41%</td><td>0.8%</td></tr>
+        <tr><td>Q4</td><td>33%</td><td>0.2%</td></tr>
+        <tr><td>Q5 (highest payout)</td><td>23%</td><td>3.9%</td></tr>
+    </table>
+
+    <p><strong>Correlation between payout ratio and earnings growth: ~0</strong></p>
+
+    <div class="concept-box warning">
+        <strong>The data is messy.</strong> Q1&ndash;Q4 show the expected gradient (more retention &rarr; more growth), but Q5 breaks the pattern entirely. And the predicted growth from "retention &times; CAEY" doesn't consistently match actual growth across eras. The clean theoretical story &mdash; that retained earnings are the sole driver &mdash; is not fully supported by the data.
+    </div>
+
+    <h3>What's really going on</h3>
+    <p>Earnings growth appears to come from <em>both</em> sources:</p>
+    <ol style="margin: 12px 0 12px 24px;">
+        <li><strong>Retained earnings</strong> &mdash; reinvestment and buybacks grow EPS (the channel P-CAPE adjusts for)</li>
+        <li><strong>Structural/exogenous forces</strong> &mdash; technology improving maintenance capex productivity, index reconstitution (dying companies replaced by growing ones), margin expansion (tech replacing industrials)</li>
+    </ol>
+    <p>P-CAPE's adjustment works empirically (bias drops from -11.5% to +1.0%) even though the theoretical justification isn't airtight. Growing old earnings forward at CAEY is a useful heuristic regardless of the precise mechanism behind the growth.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="chain">7. The Full Chain: P-CAEY to Merton Share</h2>
+
+    <div class="chain">
+        <span class="chain-step">P-CAEY</span>
+        <span class="chain-arrow">&rarr;</span>
+        <span class="chain-step">subtract TIPS yield</span>
+        <span class="chain-arrow">&rarr;</span>
+        <span class="chain-step">Risk premium (&mu; - r<sub>f</sub>)</span>
+        <span class="chain-arrow">&rarr;</span>
+        <span class="chain-step">f* = (&mu; - r<sub>f</sub>) / (&gamma; &times; &sigma;&sup2;)</span>
+        <span class="chain-arrow">&rarr;</span>
+        <span class="chain-step">Merton share</span>
+    </div>
+
+    <p>This is how Elm Wealth arrives at their capital market assumptions. For example, using their Dec 2025 estimates:</p>
+
+    <div class="formula">
+Non-US equities:
+  P-CAEY ≈ 6.3%   (estimated real return)
+  TIPS yield = 1.9%
+  Risk premium = 6.3% - 1.9% = 4.4%
+  Merton share (γ=2) = 4.4% / (2 × 2.89%) = 76%
+
+US equities:
+  P-CAEY ≈ 3.1%
+  TIPS yield = 1.9%
+  Risk premium = 3.1% - 1.9% = 1.2%
+  Merton share (γ=2) = 1.2% / (2 × 2.56%) = 23%</div>
+
+    <p>The entire allocation decision traces back to P-CAEY. A ~3% difference in earnings yield between US and non-US translates to non-US being <strong>12.8x more attractive</strong> in CER terms.</p>
+
+    <!-- ============================================================ -->
+    <!-- QUIZ SECTION -->
+    <!-- ============================================================ -->
+    <div class="quiz-section">
+        <h2 id="quiz">8. Quiz</h2>
+        <p style="margin-bottom: 32px;">Try to answer each question on paper before revealing the answer. The questions build from foundations to synthesis.</p>
+
+        <!-- Q1 -->
+        <div class="question">
+            <div class="question-header">
+                <span class="q-number">Q1</span>
+                <span class="q-difficulty warm-up">Warm-up</span>
+            </div>
+            <p class="q-text">A company earns $8/share and pays out 100% as dividends. Its stock trades at $100. What is the shareholder's expected real return, and why can this persist indefinitely?</p>
+            <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-content">
+                <p><strong>8% real return.</strong> The company earns $8 per share and distributes all of it. It can do this forever because earnings are defined as profit <em>after</em> deducting depreciation &mdash; the cost of maintaining productive assets. The $8 is what's left over after the company has already set aside enough to replace worn-out equipment and sustain operations. No reinvestment is needed to maintain the current level of earnings.</p>
+            </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="question">
+            <div class="question-header">
+                <span class="q-number">Q2</span>
+                <span class="q-difficulty warm-up">Warm-up</span>
+            </div>
+            <p class="q-text">Why does CAPE use 10-year trailing average earnings instead of just last year's earnings?</p>
+            <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-content">
+                <p>Single-year earnings are noisy &mdash; they swing with the business cycle. A bank might earn $15/share in a boom and $2 in a credit crisis, but neither reflects sustainable earning power. Averaging over ~10 years (roughly one business cycle) smooths this out to get a stable measure of <em>normalized</em> earning power. Inflation adjustment ensures real-dollar comparability across the window.</p>
+            </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="question">
+            <div class="question-header">
+                <span class="q-number">Q3</span>
+                <span class="q-difficulty core">Core</span>
+            </div>
+            <p class="q-text">Explain the difference between R&sup2; and regression slope in the context of CAPE's predictive power. CAPE has R&sup2; = 0.88 and slope = 1.27 when predicting next-year earnings. Is it a good predictor?</p>
+            <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-content">
+                <p><strong>R&sup2; = 0.88</strong> means the linear relationship is strong &mdash; points cluster tightly around <em>a</em> line. CAPE is a good directional signal.</p>
+                <p><strong>Slope = 1.27</strong> means that line is NOT the 45&deg; line. For every $1 of CAE, actual future earnings are $1.27. CAPE systematically <em>underestimates</em> by ~27%.</p>
+                <p>It's like a thermometer that always reads 3&deg; low: high R&sup2; (very consistent) but biased (not accurate in absolute terms). CAPE is a strong signal but a biased estimator. For absolute return estimation (CAEY as expected return), this bias matters.</p>
+            </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="question">
+            <div class="question-header">
+                <span class="q-number">Q4</span>
+                <span class="q-difficulty core">Core</span>
+            </div>
+            <p class="q-text">What does it mean that the 10-year trailing average is "centered 5 years in the past"? If real earnings grow at 2.5% per year, by how much does CAE underestimate (a) current earning power, and (b) the next 10-year average?</p>
+            <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-content">
+                <p>The average of 10 years of data (years 1 through 10) has its midpoint at year 5.5. So the trailing average reflects the earning power of about 5 years ago, not today.</p>
+                <p>(a) Current: (1.025)^5 - 1 = <strong>13.1% underestimation</strong>. Earnings have grown 13% since the midpoint of the averaging window.</p>
+                <p>(b) Next 10yr avg: the forward 10yr average is centered ~5 years <em>ahead</em>. Total gap ≈ 10 years: (1.025)^10 - 1 = <strong>28.0% underestimation</strong>.</p>
+            </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="question">
+            <div class="question-header">
+                <span class="q-number">Q5</span>
+                <span class="q-difficulty core">Core</span>
+            </div>
+            <p class="q-text">Company A pays out 60% of its $10 EPS as dividends and retains 40%. It can reinvest at 10% ROE. What is EPS next year? What is the annual EPS growth rate, expressed as a formula?</p>
+            <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-content">
+                <p>Retained = 40% &times; $10 = $4. Reinvested at 10% ROE, this generates $0.40 in new earnings.</p>
+                <p>Next year EPS = $10.40.</p>
+                <p><strong>Growth rate = retention rate &times; ROE = 40% &times; 10% = 4%.</strong></p>
+                <p>This is the sustainable growth rate formula. It works regardless of whether the retained earnings go to reinvestment, acquisitions, or buybacks &mdash; as long as the return on deployed capital equals the assumed ROE.</p>
+            </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="question">
+            <div class="question-header">
+                <span class="q-number">Q6</span>
+                <span class="q-difficulty core">Core</span>
+            </div>
+            <p class="q-text">Company B has 1000 shares, $10 EPS ($10,000 total earnings), stock at $100. It uses all $10,000 in earnings to buy back shares. How many shares remain? What is next year's EPS? What is the earnings yield after the buyback?</p>
+            <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-content">
+                <p>Shares bought back: $10,000 / $100 = 100 shares. Remaining: <strong>900 shares.</strong></p>
+                <p>Total earnings are still $10,000 (same productive assets). Next year EPS = $10,000 / 900 = <strong>$11.11.</strong></p>
+                <p>Stock price after buyback: company value is now $100,000 (lost $10,000 cash) / 900 shares = <strong>$111.11.</strong> Wait &mdash; actually the company was worth $110,000 pre-buyback ($100,000 productive assets + $10,000 cash). After spending $10,000 on buybacks: $100,000 / 900 = $111.11.</p>
+                <p>Earnings yield = $11.11 / $111.11 = <strong>10% &mdash; unchanged.</strong> Buybacks don't change the yield; they change the form of the return from cash to appreciation.</p>
+            </div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="question">
+            <div class="question-header">
+                <span class="q-number">Q7</span>
+                <span class="q-difficulty core">Core</span>
+            </div>
+            <p class="q-text">If dividends and buybacks are economically equivalent (same total return to shareholders), why does CAPE treat them differently?</p>
+            <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-content">
+                <p>CAPE doesn't <em>intentionally</em> treat them differently &mdash; it just looks at the trailing EPS series. But the EPS <em>paths</em> differ:</p>
+                <p><strong>Dividend world:</strong> EPS stays flat ($10, $10, $10...). Trailing average = current EPS. CAPE is accurate.</p>
+                <p><strong>Buyback world:</strong> EPS grows ($10, $10.5, $11...) because share count shrinks. Trailing average lags the rising EPS. CAPE overstates the P/E ratio, and CAEY understates the expected return.</p>
+                <p>The economic return to shareholders is identical in both cases, but CAPE can only see the per-share accounting trail, which looks different.</p>
+            </div>
+        </div>
+
+        <!-- Q8 -->
+        <div class="question">
+            <div class="question-header">
+                <span class="q-number">Q8</span>
+                <span class="q-difficulty core">Core</span>
+            </div>
+            <p class="q-text">Write out the P-CAPE adjustment formula for earnings from 7 years ago. Suppose that year had: real earnings = $50, payout ratio = 55%, CAEY = 6%. What is the adjusted earnings figure?</p>
+            <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-content">
+                <p><strong>Adjusted_E = payout &times; E + (1 - payout) &times; E &times; (1 + CAEY)^k</strong></p>
+                <p>= 0.55 &times; $50 + 0.45 &times; $50 &times; (1.06)^7</p>
+                <p>= $27.50 + $22.50 &times; 1.5036</p>
+                <p>= $27.50 + $33.83</p>
+                <p>= <strong>$61.33</strong></p>
+                <p>The standard CAE would use the unadjusted $50. P-CAE uses $61.33 &mdash; a 23% increase, reflecting 7 years of retained earnings compounding at the 6% earnings yield.</p>
+            </div>
+        </div>
+
+        <!-- Q9 -->
+        <div class="question">
+            <div class="question-header">
+                <span class="q-number">Q9</span>
+                <span class="q-difficulty core">Core</span>
+            </div>
+            <p class="q-text">In the P-CAPE formula, Elm uses each historical year's own CAEY for compounding, not the current CAEY. Why?</p>
+            <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-content">
+                <p>Two reasons:</p>
+                <p><strong>1. Avoids circularity.</strong> If you used the current P-CAEY to compute P-CAPE, you'd need P-CAPE to compute P-CAEY, which needs P-CAPE... Using the historical CAEY (standard, non-adjusted) at each point breaks this loop.</p>
+                <p><strong>2. More accurate.</strong> The retained earnings from 7 years ago were reinvested in the economic conditions of 7 years ago. The earnings yield at that time better reflects the return those retained earnings would have earned.</p>
+            </div>
+        </div>
+
+        <!-- Q10 -->
+        <div class="question">
+            <div class="question-header">
+                <span class="q-number">Q10</span>
+                <span class="q-difficulty advanced">Advanced</span>
+            </div>
+            <p class="q-text">Our regression found that P-CAPE's slope improved from 1.27 to 1.10 (next year), but R&sup2; dropped from 0.88 to 0.83. Is this a worthwhile tradeoff? In what context does it matter?</p>
+            <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-content">
+                <p><strong>Yes, it's worthwhile for Elm's purpose.</strong> Elm uses P-CAEY as an <em>absolute</em> estimate of expected real returns &mdash; the number feeds directly into risk premium &rarr; Merton share. For this, bias (slope &ne; 1) is deadly because it systematically mis-prices the risk premium. A slightly noisier but less biased estimate is far better.</p>
+                <p>The R&sup2; drop is modest (0.88 to 0.83 &mdash; still strong). The additional noise comes from using historical payout ratios and CAEY values, which are themselves imperfect. But the bias reduction (slope 0.17 closer to 1.0) translates directly to a more accurate risk premium estimate, which means a more accurate Merton share.</p>
+                <p>If you only cared about <em>relative</em> valuation (is the market cheap or expensive vs history?), raw CAPE's higher R&sup2; might matter more. For <em>absolute</em> return estimation, P-CAPE wins.</p>
+            </div>
+        </div>
+
+        <!-- Q11 -->
+        <div class="question">
+            <div class="question-header">
+                <span class="q-number">Q11</span>
+                <span class="q-difficulty advanced">Advanced</span>
+            </div>
+            <p class="q-text">If real earnings grow at 2% per year and the current CAEY is 5%, by how many percentage points does standard CAEY underestimate the true expected real return? Walk through the logic step by step.</p>
+            <p class="hint">Hint: think about the level underestimation of earnings, not the growth rate itself.</p>
+            <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-content">
+                <p>Step 1: The 10yr trailing average is centered ~5 years back. If earnings grow at 2%/yr, CAE underestimates current earnings by (1.02)^5 - 1 = <strong>10.4% level error.</strong></p>
+                <p>Step 2: If CAE is 10.4% too low, then CAPE (= Price/CAE) is 10.4% too high, and CAEY (= CAE/Price) is 10.4% too low <em>as a percentage of itself</em>.</p>
+                <p>Step 3: If CAEY shows 5%, the true earnings yield is 5% &times; 1.104 = 5.52%.</p>
+                <p>Step 4: The underestimation is <strong>0.52 percentage points</strong> (5.52% - 5.00%).</p>
+                <p>Note: the underestimation is NOT 2% (the growth rate). It's the growth rate compounded over ~5 years, applied proportionally to the earnings yield level. Still material &mdash; 0.5pp on a 5% return is a 10% error in your risk premium estimate.</p>
+            </div>
+        </div>
+
+        <!-- Q12 -->
+        <div class="question">
+            <div class="question-header">
+                <span class="q-number">Q12</span>
+                <span class="q-difficulty advanced">Advanced</span>
+            </div>
+            <p class="q-text">We found that the correlation between payout ratio and subsequent earnings growth is approximately zero. Does this disprove the retained earnings theory behind P-CAPE? Why or why not?</p>
+            <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-content">
+                <p><strong>It weakens the theoretical justification but doesn't invalidate P-CAPE's practical value.</strong></p>
+                <p>The zero correlation suggests earnings growth comes from a mix of retained earnings AND structural forces (technology embedded in maintenance capex, index reconstitution, margin expansion). The clean story &mdash; "growth = retention &times; ROE" &mdash; doesn't fully explain the data.</p>
+                <p>But P-CAPE still works empirically: the bias drops from -11.5% to +1.0%. Growing old earnings forward at CAEY is a good <em>heuristic approximation</em> for total earnings growth, regardless of its source. Whether the growth came from retained earnings or structural improvement, the adjustment moves the stale trailing average closer to current earning power.</p>
+                <p>The honest framing: P-CAPE is empirically effective and theoretically motivated, but the theory is incomplete.</p>
+            </div>
+        </div>
+
+        <!-- Q13 -->
+        <div class="question">
+            <div class="question-header">
+                <span class="q-number">Q13</span>
+                <span class="q-difficulty advanced">Advanced</span>
+            </div>
+            <p class="q-text">Using Elm's Dec 2025 numbers: US P-CAEY = 3.1%, Non-US P-CAEY = 6.3%, TIPS yield = 1.9%, US equity vol = 16%, Non-US equity vol = 17%. For &gamma; = 2, compute (a) the Merton share for each, (b) the CER at the optimal allocation, and (c) how many times more attractive non-US is in CER terms.</p>
+            <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-content">
+                <p><strong>(a) Merton share:</strong></p>
+                <p>US: f* = (3.1% - 1.9%) / (2 &times; 16%&sup2;) = 1.2% / (2 &times; 2.56%) = 1.2% / 5.12% = <strong>23.4%</strong></p>
+                <p>Non-US: f* = (6.3% - 1.9%) / (2 &times; 17%&sup2;) = 4.4% / (2 &times; 2.89%) = 4.4% / 5.78% = <strong>76.1%</strong></p>
+                <p><strong>(b) CER at optimal:</strong></p>
+                <p>CER = &mu;&sup2; / (2&gamma;&sigma;&sup2;)</p>
+                <p>US: (1.2%)&sup2; / (2 &times; 2 &times; 2.56%) = 0.0144% / 10.24% = <strong>0.14%</strong></p>
+                <p>Non-US: (4.4%)&sup2; / (2 &times; 2 &times; 2.89%) = 0.1936% / 11.56% = <strong>1.67%</strong></p>
+                <p><strong>(c) Ratio:</strong> 1.67% / 0.14% = <strong>11.9x.</strong> Non-US is roughly 12x more attractive in risk-adjusted welfare terms.</p>
+            </div>
+        </div>
+
+        <!-- Q14 -->
+        <div class="question">
+            <div class="question-header">
+                <span class="q-number">Q14</span>
+                <span class="q-difficulty synthesis">Synthesis</span>
+            </div>
+            <p class="q-text">Your portfolio has 32% in gold ETFs. Elm excludes gold from their framework entirely. Explain why, using the concepts from this study session. Then: given that gold has no earnings yield, can you construct a CAPE-like valuation metric for gold? Why or why not?</p>
+            <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-content">
+                <p><strong>Why Elm excludes gold:</strong> The entire CAPE/P-CAPE framework rests on earnings yield as the anchor for expected returns. For a stock, earnings yield works because the company generates cash flows that sustain themselves in perpetuity (the perpetuity concept). Gold generates no cash flows &mdash; no earnings, no dividends, no depreciation-funded maintenance of productive assets. There is no "E" to put in the denominator of P/E.</p>
+                <p><strong>Can you build a CAPE for gold?</strong> No &mdash; not in any meaningful sense. You could compute a trailing average of gold returns, but this has no structural anchor. Stock CAPE works because it's tied to an accounting identity (earnings yield = real return for 100% payout firm). Gold's "return" is purely speculative &mdash; it depends on future demand, which has no equivalent structural underpinning. You can't systematically estimate an expected return for gold, so you can't compute a risk premium, so you can't compute a Merton share. Gold simply doesn't fit in the framework.</p>
+            </div>
+        </div>
+
+        <!-- Q15 -->
+        <div class="question">
+            <div class="question-header">
+                <span class="q-number">Q15</span>
+                <span class="q-difficulty synthesis">Synthesis</span>
+            </div>
+            <p class="q-text">You want to apply P-CAPE to Indian equities (Nifty 50) for your mother's portfolio. What are the challenges? Which components of the P-CAPE calculation would you need to find or estimate, and where might the methodology break down for India?</p>
+            <button class="answer-toggle" onclick="toggleAnswer(this)">Show Answer</button>
+            <div class="answer-content">
+                <p><strong>Data requirements:</strong></p>
+                <p>1. <strong>10+ years of real earnings</strong> for the Nifty 50 &mdash; available, but Indian CPI data quality varies and index composition has changed significantly.</p>
+                <p>2. <strong>Annual payout ratios</strong> &mdash; Indian companies have historically had varied payout policies. Buybacks were less common until recently (buyback tax introduced in 2019). Dividend data should be available from NSE.</p>
+                <p>3. <strong>A TIPS-equivalent yield</strong> &mdash; India has no inflation-indexed bonds with the depth and liquidity of US TIPS. You'd need a proxy: perhaps RBI inflation-indexed bonds or the nominal government bond yield minus an inflation estimate.</p>
+                <p><strong>Where the methodology might break down:</strong></p>
+                <p>1. <strong>Index composition changes</strong> &mdash; Nifty 50 has shifted dramatically (more IT/finance, less industrial). Historical earnings may not represent current earning power even after P-CAPE adjustment.</p>
+                <p>2. <strong>Currency</strong> &mdash; P-CAEY gives real returns in local currency (INR). For an NRI comparing to US equities, you need to account for INR/USD expected depreciation.</p>
+                <p>3. <strong>Structural breaks</strong> &mdash; 1991 liberalization, demonetization, GST implementation. Indian economic regimes have shifted more dramatically than the US, making 10-year averaging across regime changes questionable.</p>
+                <p>4. <strong>Fewer independent observations</strong> &mdash; reliable Nifty data goes back ~30 years (vs 140 for S&P). Statistical power is very limited.</p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+function toggleAnswer(button) {
+    const content = button.nextElementSibling;
+    const isVisible = content.classList.contains('visible');
+
+    if (isVisible) {
+        content.classList.remove('visible');
+        button.textContent = 'Show Answer';
+    } else {
+        content.classList.add('visible');
+        button.textContent = 'Hide Answer';
+    }
+}
+</script>
+</body>
+</html>
